@@ -1,8 +1,8 @@
 === HDWebmobile Order Status Manager ===
 Contributors: htrxuan
 Donate link: https://paypal.me/htrxuan/20
-Tags: woocommerce, order status, custom order status, order management, bulk actions
-Requires at least: 6.9
+Tags: order status, custom order status, order management, bulk actions, order workflow
+Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
@@ -10,7 +10,7 @@ Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Create your own WooCommerce order statuses with colours, bulk actions and optional customer emails.
+Create your own order statuses with colours, bulk actions and optional customer emails, and use them alongside the built-in WooCommerce statuses.
 
 == Description ==
 
@@ -26,12 +26,6 @@ Each status you create:
 
 Works with both WooCommerce order storage modes (High-Performance Order Storage and the classic posts storage).
 
-= Security by design =
-* Only users who can manage WooCommerce can create, edit or delete statuses, and every change is protected by a nonce.
-* Status names, slugs and colours are validated on save; a slug can never take over a built-in WooCommerce status.
-* Customer emails are plain text: your message and the customer's details are escaped before being placed in WooCommerce's own email template.
-* Deleting a status never strands orders: you choose another status first, every order is moved to it (with an order note), and only then is the status removed.
-
 = Key Features =
 * Unlimited custom order statuses
 * Badge colour per status
@@ -41,7 +35,14 @@ Works with both WooCommerce order storage modes (High-Performance Order Storage 
 * Order counts per status, linking straight to the filtered order list
 * Safe deletion that moves orders to the status you choose
 
-= Limitations (please read before installing) =
+= Technical & Security Highlights =
+* Only users who can manage WooCommerce can create, edit or delete statuses, and every change is protected by a nonce.
+* Status names, slugs and colours are validated on save; a slug can never take over a built-in WooCommerce status.
+* Customer emails are plain text: your message and the customer's details are escaped before being placed in WooCommerce's own email template.
+* Deleting a status never strands orders: you choose another status first, every order is moved to it (with an order note), and only then is the status removed.
+* **HPOS compatible.** Declared compatible with WooCommerce High-Performance Order Storage. Order data, where used, goes through the WooCommerce order API.
+
+= Scope & Limitations =
 * Built-in WooCommerce statuses (Processing, Completed, ...) cannot be renamed or removed.
 * A status slug cannot be changed after it is created, because orders store it.
 * Before deactivating or deleting the plugin, delete your custom statuses first so their orders are moved to a standard status. Otherwise those orders keep a status WooCommerce no longer recognises and do not show in the "All" order list until the plugin is active again.
